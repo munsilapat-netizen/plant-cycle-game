@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4aa8ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>สวนวัฏจักรพืช</title>
+<meta name="claude:search" content="เกมการศึกษาเรื่องวัฏจักรชีวิตของพืชดอกสำหรับเด็กประถม 4 ด่าน: เรียงลำดับเมล็ด ต้นกล้า ต้นมีดอก และผล, ทายภาพ, เติมคำในช่องว่าง และลากป้ายชื่อไปวางบนส่วนประกอบของดอกไม้ ภาพพืชแบบพิกเซลอาร์ตสไตล์เกม 8 บิต เล่นบนมือถือได้ จัดทำโดยมิสแหม่ม นิภาวัน มีเสียงและปุ่มอ่านโจทย์ออกเสียง สะสมดาว คล้ายเกมใบงานวิทยาศาสตร์แบบโต้ตอบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an 8-bit garden game for 7-8 year olds, phone first
+   IDEA a retro handheld farming game: chunky pixel panels, stepped corners, chiptune beeps
+   PICTURE every plant sprite is rasterised to a tiny pixel grid with a dark outline, drawn big and crisp
+   COLOUR fixed game palette: sky #6fc3ff, grass #4caf3f, dirt #8b5a2b, cream #fff4d6, ink #1b1f2b; level colours green/orange/red/pink
+   TYPE Mali throughout (clear Thai and digits for young readers), hard 1-step text shadows
+   LAYOUT pixel sky header with grass strip, 4 level tiles, one framed play panel; on phones everything stays 4-across and fits one screen */
+:root{color-scheme:light;--k:#1b1f2b;--cream:#fff4d6;--paper:#fffaf0;--sky:#6fc3ff;--grass:#4caf3f;--dirt:#8b5a2b;--mari:#ffb627;--lv:#3fa34d;--lt:#dff3d0;--p:4px}
+*{box-sizing:border-box;min-width:0;border-radius:0!important}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{margin:0;min-height:100%;background:#f4e3b8 repeating-conic-gradient(#ead39c 0 25%,transparent 0 50%) 0 0/8px 8px;color:var(--k);font:600 18px/1.55 Mali,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body[data-lv="0"]{--lv:#3fa34d;--lt:#dff3d0}
+body[data-lv="1"]{--lv:#f08a24;--lt:#ffe9cc}
+body[data-lv="2"]{--lv:#d9553b;--lt:#ffdcd2}
+body[data-lv="3"]{--lv:#e8578f;--lt:#ffdde9}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible,.spot:focus-visible{outline:4px dashed var(--mari);outline-offset:6px}
+img.art{image-rendering:pixelated;image-rendering:crisp-edges;display:block;width:100%;height:auto}
+/* pixel panel: notched corners + hard drop shadow */
+.tab,.card,.pick,.chip,.slot,.say,.next,.stars,.bar,.text,.parts li,.pic,.deckbox,.ring,.win,.fact,.toast,.fwrap{border:0;box-shadow:0 calc(-1*var(--p)) 0 0 var(--k),0 var(--p) 0 0 var(--k),calc(-1*var(--p)) 0 0 0 var(--k),var(--p) 0 0 0 var(--k),var(--p) calc(3*var(--p)) 0 0 #0000003a}
+header{background:linear-gradient(#4aa8ff 0 30%,#6fc3ff 30% 60%,#98d6ff 60%);color:#fff;padding:14px max(4vw,16px,env(safe-area-inset-left)) 0;position:relative;overflow:hidden}
+.cloud{position:absolute;width:8px;height:8px;background:#fff;box-shadow:8px 0 #fff,16px 0 #fff,24px 0 #fff,8px -8px #fff,16px -8px #fff,-8px 8px #fff,0 8px #fff,8px 8px #fff,16px 8px #fff,24px 8px #fff,32px 8px #fff}
+.top{max-width:1040px;margin:auto;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+h1{font:700 clamp(26px,5vw,44px)/1.1 Mali,sans-serif;margin:0;flex:1;text-shadow:3px 3px 0 var(--k),-2px -2px 0 var(--k),2px -2px 0 var(--k),-2px 2px 0 var(--k)}
+.stars{background:var(--mari);color:var(--k);padding:4px 14px 4px 8px;display:flex;align-items:center;gap:8px;font-size:22px;white-space:nowrap;margin:6px}
+.stars svg{width:28px;height:28px;shape-rendering:crispEdges}
+.ground{display:block;width:calc(100% + 2*max(4vw,16px));height:40px;margin:10px calc(-1*max(4vw,16px)) 0;shape-rendering:crispEdges}
+main{max-width:1040px;margin:auto;padding:22px max(3vw,14px,env(safe-area-inset-left)) calc(32px + env(safe-area-inset-bottom))}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 30px}
+.tab{background:var(--c);color:#fff;padding:10px 6px;display:grid;justify-items:center;gap:2px;line-height:1.2;min-height:44px;filter:saturate(.55) brightness(1.05)}
+.tab img.art{width:56px;background:var(--paper);padding:4px;box-shadow:0 0 0 4px var(--k)}
+.tab span{font-size:18px;font-weight:700;text-shadow:2px 2px 0 var(--k)}
+.tab small{font:600 14px Mali,sans-serif;text-shadow:2px 2px 0 var(--k)}
+.tab[aria-pressed=true]{filter:none;transform:translateY(-6px);background:var(--c)}
+.card{background:var(--paper);padding:0 0 18px;margin-bottom:12px}
+.card>:not(.prompt){margin-inline:clamp(12px,3vw,24px)}
+.prompt{background:var(--lv);color:#fff;margin:0 0 22px;padding:14px clamp(14px,3vw,24px);display:flex;gap:12px;align-items:center;font:700 clamp(18px,2.6vw,24px)/1.35 Mali,sans-serif;border-bottom:4px solid var(--k)}
+.prompt p{margin:0;flex:1;text-shadow:2px 2px 0 #0006}
+.say{flex:none;width:50px;height:50px;background:var(--mari);display:grid;place-items:center;margin:4px}
+.say svg{width:26px;height:26px}
+.say:active,.chip:active,.pick:active,.next:active,.tab:active{transform:translateY(4px)}
+.ring{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative;padding:16px 16px 44px;background:var(--lt)}
+.slot{aspect-ratio:3/3.6;background:var(--paper);display:grid;place-items:center;position:relative;text-align:center;padding:28px 6px 22px;background-image:repeating-linear-gradient(45deg,#0000 0 6px,#00000008 6px 12px)}
+.slot b{position:absolute;top:0;left:0;right:0;background:var(--sc);color:#fff;font-size:15px;padding:2px 0;text-shadow:2px 2px 0 #0006}
+.slot img.art{width:84%}
+.slot.full{background:#fff;animation:pop .3s steps(3)}
+.slot .cap{position:absolute;bottom:2px;left:2px;right:2px;font:700 14px/1.15 Mali,sans-serif}
+.arrow{position:absolute;top:calc(50% - 26px);font-size:14px;color:#fff;transform:translateX(-50%);white-space:nowrap;background:var(--k);padding:1px 6px;z-index:1}
+.loop{position:absolute;left:12%;right:12%;bottom:12px;height:20px;border:4px solid var(--k);border-top:0}
+.loop span{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--mari);padding:0 10px;font:700 14px Mali,sans-serif;white-space:nowrap;box-shadow:0 0 0 3px var(--k)}
+.deckbox{margin-top:26px;background:#ffefc2;padding:10px 14px 18px}
+.deckbox h3{margin:0 0 10px;font:700 17px Mali,sans-serif}
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pick{background:var(--paper);padding:8px;display:grid;justify-items:center;min-height:44px}
+.pick.gone{visibility:hidden}
+.shake{animation:shake .3s steps(4)}
+.big{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.big .pic{background:var(--lt);display:grid;place-items:center;max-width:360px;width:100%;margin:auto;padding:14px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.chip{padding:12px 8px;font:700 clamp(22px,3vw,30px)/1.2 Mali,sans-serif;min-height:56px;--k:#1b1f2b}
+.chip[data-w=ดอก],.blank[data-w=ดอก]{background:#ff9fc0}
+.chip[data-w=ผล],.blank[data-w=ผล]{background:#ffb35c}
+.chip[data-w=เมล็ด],.blank[data-w=เมล็ด]{background:#d9b27c}
+.chip[data-w=ต้นกล้า],.blank[data-w=ต้นกล้า]{background:#8fdc6f}
+.chip.ok{animation:pop .3s steps(3);outline:4px solid #fff;outline-offset:-10px}
+.chips.row{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px}
+.text{font:600 clamp(18px,2.4vw,23px)/2.15 Mali,sans-serif;background:var(--lt);padding:12px 18px}
+.blank{display:inline-block;min-width:4.2em;border-bottom:4px dotted var(--k);text-align:center;font-weight:700;padding:0 6px;line-height:1.45}
+.blank.now{background:var(--mari);border-bottom:4px solid var(--k);animation:blink 1s steps(2) infinite}
+.blank[data-w]{border-bottom-color:transparent;box-shadow:0 0 0 3px var(--k)}
+.flower{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.fwrap{position:relative;background:var(--lt)}
+.fwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.spot{cursor:pointer}
+.spot rect{fill:#ff4f8b;stroke:var(--k);stroke-width:4}
+.spot.found rect{fill:#3fa34d}
+.spot text{fill:#fff;font:700 16px Mali,sans-serif;text-anchor:middle;pointer-events:none}
+.parts{list-style:none;margin:0;padding:4px;display:grid;gap:14px}
+.parts li{background:var(--paper);padding:6px 10px;display:flex;gap:10px;align-items:center;font:700 17px Mali,sans-serif;color:#6b6250}
+.parts li b{width:28px;height:28px;background:#e5dcc4;display:grid;place-items:center;font:700 15px Mali,sans-serif;flex:none;box-shadow:0 0 0 3px var(--k);color:var(--k)}
+.parts li.now{background:var(--mari);color:var(--k)}
+.parts li.got{background:#c9f0b4;color:var(--k)}.parts li.got b{background:#3fa34d;color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:26px;font-size:16px;flex-wrap:wrap;background:var(--lt);padding:6px 14px}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;background:var(--paper);box-shadow:0 0 0 3px var(--k)}.dots i.on{background:var(--lv)}
+.next{background:var(--lv);color:#fff;padding:10px 22px;font:700 20px Mali,sans-serif;min-height:48px;text-shadow:2px 2px 0 #0006;margin:6px}
+.win{text-align:center;padding:16px 10px 20px;background:var(--lt);margin-top:22px}
+.win h2{font:700 clamp(28px,5vw,44px)/1.1 Mali,sans-serif;margin:8px 0;color:#fff;text-shadow:3px 3px 0 var(--k),-2px -2px 0 var(--k),2px -2px 0 var(--k),-2px 2px 0 var(--k)}
+.win img.art{width:min(200px,50vw);margin:auto}
+.fact{margin-top:26px;font:600 15px Mali,sans-serif;background:#fff3c4;padding:8px 12px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,60px);opacity:0;background:var(--mari);color:var(--k);padding:8px 20px;font:700 20px Mali,sans-serif;transition:transform .2s steps(3),opacity .2s steps(3);pointer-events:none;z-index:5;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.loading{padding:40px;text-align:center;font:700 20px Mali,sans-serif}
+.tray{background:#ffefc2;padding:10px 12px 14px;box-shadow:0 -4px 0 0 var(--k),0 4px 0 0 var(--k),-4px 0 0 0 var(--k),4px 0 0 0 var(--k)}
+.tray h3{margin:0 0 10px;font:700 15px/1.3 Mali,sans-serif}
+.tray p{margin:4px 0;font:700 18px Mali,sans-serif;color:#3fa34d}
+.labs{display:flex;flex-wrap:wrap;gap:14px;padding:4px}
+.lab{background:#fff;border:0;padding:8px 14px;font:700 19px/1.2 Mali,sans-serif;min-height:48px;touch-action:none;cursor:grab;box-shadow:0 -3px 0 0 var(--k),0 3px 0 0 var(--k),-3px 0 0 0 var(--k),3px 0 0 0 var(--k),3px 7px 0 0 #0003}
+.lab.sel{background:var(--mari)}
+.lab.lift{opacity:.35}
+.ghost{position:fixed;z-index:20;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg) scale(1.08);background:var(--mari);margin:0}
+.spot.hot rect{fill:var(--mari)}
+.spot .tag{font:700 14px Mali,sans-serif;fill:var(--k);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.maker{display:flex;align-items:center;gap:16px;width:fit-content;max-width:100%;margin:30px auto 8px;background:var(--paper);padding:8px 22px 8px 8px;box-shadow:0 -4px 0 0 var(--k),0 4px 0 0 var(--k),-4px 0 0 0 var(--k),4px 0 0 0 var(--k),4px 12px 0 0 #0000003a}
+.maker img{width:clamp(64px,14vw,96px);height:auto;background:#000;box-shadow:0 0 0 4px var(--lv)}
+.maker .who{display:flex;flex-direction:column;line-height:1.25}
+.maker .who span{font:600 15px Mali,sans-serif;color:#6b6250}
+.maker .who b{font:700 clamp(20px,3vw,26px) Mali,sans-serif;color:var(--lv);text-shadow:2px 2px 0 #0002}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+@keyframes blink{50%{background:#fff}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:720px){.big,.flower{grid-template-columns:minmax(0,1fr)}.big .pic{max-width:230px}}
+@media(max-width:600px){
+:root{--p:3px}
+body{font-size:16px}
+header{padding-top:10px}.ground{height:26px;margin-top:6px}
+.stars{font-size:17px;padding:2px 10px 2px 6px}.stars svg{width:22px;height:22px}
+main{padding-top:16px}
+.tabs{gap:10px;margin-bottom:20px}
+.tab{padding:6px 2px}.tab img.art{width:38px;padding:2px;box-shadow:0 0 0 3px var(--k)}.tab span{font-size:14px}.tab small{display:none}
+.prompt{margin-bottom:16px;padding:10px 12px;font-size:17px}.say{width:42px;height:42px}
+.ring{gap:10px;padding:10px}.slot{padding:22px 2px 4px;aspect-ratio:3/3.4}.slot b{font-size:11px;padding:1px 0}.slot .cap,.arrow,.loop{display:none}
+.deckbox{margin-top:18px;padding:8px 10px 12px}.deckbox h3{font-size:14px;margin-bottom:8px}.deck{gap:10px}.pick{padding:4px}
+.chips{gap:12px}.chip{font-size:20px;min-height:52px;padding:8px 4px}.chips.row{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.big{gap:18px}.big .pic{max-width:190px;padding:8px}
+.text{font-size:16.5px;line-height:2.1;padding:8px 10px}
+.labs{gap:10px}.lab{font-size:16px;padding:6px 10px;min-height:44px}.tray h3{font-size:13px}
+.bar{margin-top:18px;font-size:14px}.dots i{width:10px;height:10px}
+.fact{font-size:13px;margin-top:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <i class="cloud" style="left:12%;top:22px"></i><i class="cloud" style="left:58%;top:12px"></i><i class="cloud" style="left:86%;top:40px"></i>
+  <div class="top">
+    <h1>สวนวัฏจักรพืช</h1>
+    <div class="stars" aria-live="polite"><svg viewBox="0 0 9 7" fill="#fff6d6"><rect x="4" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/></svg><span id="score">0</span> ดาว</div>
+  </div>
+  <svg class="ground" viewBox="0 0 160 10" preserveAspectRatio="none"><rect width="160" height="10" fill="#8b5a2b"/><rect width="160" height="4" fill="#4caf3f"/><rect y="4" width="160" height="1" fill="#2e7a2e"/><rect x="0" y="2" width="2" height="3" fill="#7bd65c"/><rect x="3" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="6" y="3" width="2" height="2" fill="#7bd65c"/><rect x="9" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="12" y="3" width="2" height="2" fill="#7bd65c"/><rect x="15" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="18" y="3" width="2" height="2" fill="#7bd65c"/><rect x="21" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="24" y="2" width="2" height="3" fill="#7bd65c"/><rect x="27" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="30" y="3" width="2" height="2" fill="#7bd65c"/><rect x="33" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="36" y="3" width="2" height="2" fill="#7bd65c"/><rect x="39" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="42" y="3" width="2" height="2" fill="#7bd65c"/><rect x="45" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="48" y="2" width="2" height="3" fill="#7bd65c"/><rect x="51" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="54" y="3" width="2" height="2" fill="#7bd65c"/><rect x="57" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="60" y="3" width="2" height="2" fill="#7bd65c"/><rect x="63" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="66" y="3" width="2" height="2" fill="#7bd65c"/><rect x="69" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="72" y="2" width="2" height="3" fill="#7bd65c"/><rect x="75" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="78" y="3" width="2" height="2" fill="#7bd65c"/><rect x="81" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="84" y="3" width="2" height="2" fill="#7bd65c"/><rect x="87" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="90" y="3" width="2" height="2" fill="#7bd65c"/><rect x="93" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="96" y="2" width="2" height="3" fill="#7bd65c"/><rect x="99" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="102" y="3" width="2" height="2" fill="#7bd65c"/><rect x="105" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="108" y="3" width="2" height="2" fill="#7bd65c"/><rect x="111" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="114" y="3" width="2" height="2" fill="#7bd65c"/><rect x="117" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="120" y="2" width="2" height="3" fill="#7bd65c"/><rect x="123" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="126" y="3" width="2" height="2" fill="#7bd65c"/><rect x="129" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="132" y="3" width="2" height="2" fill="#7bd65c"/><rect x="135" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="138" y="3" width="2" height="2" fill="#7bd65c"/><rect x="141" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="144" y="2" width="2" height="3" fill="#7bd65c"/><rect x="147" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="150" y="3" width="2" height="2" fill="#7bd65c"/><rect x="153" y="7" width="2" height="1" fill="#5e3a1a"/><rect x="156" y="3" width="2" height="2" fill="#7bd65c"/><rect x="159" y="7" width="2" height="1" fill="#5e3a1a"/></svg>
+</header>
+<main>
+  <nav class="tabs" id="tabs"></nav>
+  <section class="card" id="play" aria-live="polite"></section>
+  <footer class="maker"><img src="maker.jpg" alt="มิสแหม่ม นิภาวัน" width="311" height="320"><div class="who"><span>จัดทำโดย</span><b>มิสแหม่ม นิภาวัน</b></div></footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+{
+const P={
+  mango:{n:'มะม่วง',fl:'#f3d36b',sd:'#d9b77a',tree:1},
+  tomato:{n:'มะเขือเทศ',fl:'#ffd23f',sd:'#ead39b'},
+  melon:{n:'แตงโม',fl:'#ffd400',sd:'#2b2118'},
+  chili:{n:'พริก',fl:'#ffffff',sd:'#f0d58a'},
+  durian:{n:'ทุเรียน',fl:'#f4e4a1',sd:'#b07a43',tree:1}
+};
+const KEYS=Object.keys(P);
+const WORD={seed:'เมล็ด',sprout:'ต้นกล้า',flower:'ดอก',fruit:'ผล'};
+const CAP={seed:'เมล็ด',sprout:'ต้นกล้า',adult:'ต้นโตเต็มที่จนมีดอก',fruit:'ผลที่มีเมล็ดอยู่ภายใน'};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- drawings (viewBox 0 0 120 120) ---------- */
+const soil=`<ellipse cx="60" cy="106" rx="46" ry="9" fill="#6b3f22"/><ellipse cx="60" cy="102" rx="42" ry="7" fill="#94603a"/>`;
+const leaf=(x,y,r,s=1,c='#4caf50')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0C8-12 26-13 34 0C26 9 8 9 0 0Z" fill="${c}"/><path d="M0 0C10-4 24-4 34 0C24 4 10 4 0 0Z" fill="#2e7d32" opacity=".45"/><path d="M2 0H30" stroke="#c8f0b0" stroke-width="1"/></g>`;
+const bloom=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<ellipse rx="4.5" ry="7" cy="-7" transform="rotate(${a})" fill="${c}" stroke="#0002"/>`).join('')}<circle r="3.6" fill="#f08a00"/></g>`;
+function seedArt(k){const p=P[k],big=k=='mango'||k=='durian';
+  const pts=big?[[44,62,-15],[76,70,25]]:[[36,58,-20],[60,48,10],[84,60,40],[48,78,70],[74,82,-30]];
+  return `<ellipse cx="60" cy="98" rx="44" ry="7" fill="#0001"/>`+pts.map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="${big?20:10}" ry="${big?12:6.5}" fill="${p.sd}" stroke="#0004" stroke-width="1.2"/><ellipse rx="${big?8:4}" ry="${big?3:2}" cx="-4" cy="-3" fill="#fff7"/></g>`).join('')}
+function sproutArt(){return soil+`<path d="M60 102C60 88 58 76 60 62" stroke="#3d8b37" stroke-width="5" fill="none" stroke-linecap="round"/>`+leaf(60,64,-160,1.05)+leaf(60,64,-20,1.05)+leaf(60,80,-140,.6,'#66bb6a')+`<path d="M52 104l-6 8M60 104v9M68 104l6 8" stroke="#d9b38a" stroke-width="2"/>`}
+function adultArt(k){const p=P[k];
+  if(p.tree)return soil+`<path d="M54 104C56 86 52 70 46 58M60 104C60 80 64 66 74 54M58 90C60 76 60 60 60 48" stroke="#7a4a22" stroke-width="7" fill="none" stroke-linecap="round"/>`+
+    [[60,40,30],[36,52,22],[84,50,22],[48,28,20],[74,28,20],[60,58,20]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?'#3f9a45':'#4caf50'}"/>`).join('')+
+    `<circle cx="52" cy="30" r="10" fill="#7bd17f" opacity=".6"/>`+[[40,44],[56,26],[78,36],[66,52],[88,56],[30,58],[50,58],[72,22]].map(([x,y])=>bloom(x,y,p.fl,.7)).join('');
+  return soil+`<path d="M60 104V22M60 76C48 68 40 62 30 50M60 60C72 52 80 44 90 34M60 44C52 38 46 32 40 22" stroke="#3d8b37" stroke-width="4.5" fill="none" stroke-linecap="round"/>`+
+    leaf(60,90,-160,.9)+leaf(60,86,-20,.9)+leaf(44,64,-130,.75)+leaf(74,52,-40,.75)+leaf(50,36,-150,.65)+leaf(60,30,-30,.65)+
+    bloom(30,48,p.fl,1.1)+bloom(90,32,p.fl,1.1)+bloom(40,20,p.fl,1)+bloom(62,20,p.fl,.9)}
+function fruitArt(k){const sh=`<ellipse cx="60" cy="104" rx="38" ry="7" fill="#0002"/>`;
+  if(k=='mango')return sh+`<g transform="rotate(-28 60 62)"><ellipse cx="60" cy="64" rx="28" ry="38" fill="#f2b632"/><path d="M60 26C40 30 32 60 40 86C34 60 44 36 60 26Z" fill="#8bc34a" opacity=".8"/><ellipse cx="70" cy="50" rx="7" ry="14" fill="#fff5"/></g><path d="M44 30C40 22 38 16 40 10" stroke="#6b4423" stroke-width="4" fill="none"/>`+leaf(40,14,-10,.9);
+  if(k=='tomato')return sh+`<circle cx="60" cy="66" r="34" fill="#e53935"/><circle cx="60" cy="66" r="34" fill="none" stroke="#b71c1c" stroke-width="2"/><ellipse cx="46" cy="54" rx="8" ry="12" fill="#fff5"/><path d="M60 34l6 8 10-3-6 8 8 6-11-1-7 8-2-10-10 1 8-6-5-9 9 3z" fill="#2e7d32"/><path d="M60 34v-10" stroke="#2e7d32" stroke-width="4"/>`;
+  if(k=='melon')return sh+`<ellipse cx="60" cy="66" rx="46" ry="32" fill="#3f9a3a"/>`+[14,30].map(r=>`<ellipse cx="60" cy="66" rx="${r}" ry="31" fill="none" stroke="#1d5e22" stroke-width="6"/>`).join('')+`<path d="M60 35V97" stroke="#1d5e22" stroke-width="6"/>`+`<ellipse cx="44" cy="52" rx="14" ry="6" fill="#fff3"/><path d="M60 34C62 26 68 22 74 22" stroke="#5d8f2a" stroke-width="3" fill="none"/>`;
+  if(k=='chili')return sh+[[0,'#e53935'],[22,'#ff7043']].map(([d,c])=>`<g transform="translate(${d-10} ${d/2})"><path d="M44 28C70 30 82 60 74 98C66 72 46 54 38 36Z" fill="${c}"/><path d="M48 34C62 40 70 58 72 80" stroke="#fff5" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 34C40 26 48 24 50 30" fill="#2e7d32"/><path d="M44 28C42 20 44 14 50 10" stroke="#2e7d32" stroke-width="3.5" fill="none"/></g>`).join('');
+  let sp='';for(let a=0;a<360;a+=20)for(const r of[20,30])sp+=`<path d="M${60+r*Math.cos(a*Math.PI/180+(r%20?.17:0))} ${64+r*Math.sin(a*Math.PI/180+(r%20?.17:0))}l-3 2 5 2z" fill="#4e6b14"/>`;
+  return sh+`<path d="M60 30v-10" stroke="#6b4423" stroke-width="4"/><circle cx="60" cy="64" r="36" fill="#9bb83c"/>${sp}<ellipse cx="48" cy="50" rx="9" ry="13" fill="#fff4"/>`}
+function flowerArt(k){const p=P[k];return `<path d="M60 116V60" stroke="#3d8b37" stroke-width="5"/>`+leaf(60,96,-150,1)+leaf(60,84,-30,1)+bloom(60,52,p.fl=='#ffffff'?'#fdfdfd':p.fl,3.6)}
+const ART={seed:seedArt,sprout:sproutArt,adult:adultArt,fruit:fruitArt,flower:flowerArt};
+const SPR={};
+const svg=(stage,k)=>`<img class="art" alt="" draggable="false" src="${SPR[stage+k]||''}">`;
+function pixelize(markup,vw,vh,w,h,outline=true){return new Promise(res=>{const im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=w+2;c.height=h+2;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.drawImage(im,1,1,w,h);
+    const d=x.getImageData(0,0,w+2,h+2),a=d.data,W=w+2,H=h+2,op=new Uint8Array(W*H);
+    for(let i=0;i<W*H;i++){const o=i*4;if(a[o+3]<110){a[o+3]=0;op[i]=0}else{a[o+3]=255;op[i]=1;for(let q=0;q<3;q++)a[o+q]=Math.min(255,Math.round(a[o+q]/24)*24)}}
+    if(outline)for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X;if(op[i])continue;if((X>0&&op[i-1])||(X<W-1&&op[i+1])||(y>0&&op[i-W])||(y<H-1&&op[i+W])){const o=i*4;a[o]=27;a[o+1]=31;a[o+2]=43;a[o+3]=255}}
+    x.putImageData(d,0,0);res(c.toDataURL())};
+  im.onerror=()=>res('');
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vw} ${vh}" width="${vw}" height="${vh}">${markup}</svg>`)})}
+async function buildSprites(){const jobs=[];
+  for(const k of KEYS)for(const st of ['seed','sprout','adult','fruit','flower'])jobs.push(pixelize(ART[st](k),120,120,36,36).then(u=>SPR[st+k]=u));
+  jobs.push(pixelize(FLOWER_BASE,300,250,100,84,false).then(u=>SPR.flowerDiagram=u));
+  await Promise.all(jobs)}
+
+/* ---------- sound + speech ---------- */
+let ac;
+function tone(notes,type='triangle'){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;
+  for(const [f,d] of notes){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d*.8}}catch(e){}}
+const sfx={ok:()=>tone([[660,.1],[990,.18]],'square'),no:()=>tone([[220,.18],[180,.25]],'square'),win:()=>tone([[523,.14],[659,.14],[784,.14],[1047,.35]])};
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const toastEl=document.getElementById('toast');let tt;
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1300)}
+const PRAISE=['ถูกต้อง!','เก่งมาก!','เยี่ยมเลย!','ใช่แล้ว!'],TRY=['ลองใหม่อีกครั้งนะ','ยังไม่ใช่ ลองดูอีกที'];
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- state ---------- */
+const S=Object.assign({stars:0,tab:0,best:[0,0,0,0]},window.claude?.hot?.data||{});
+window.claude?.hot?.snapshot?.(()=>({stars:S.stars,tab:S.tab,best:S.best}));
+const scoreEl=document.getElementById('score'),play=document.getElementById('play');
+function star(n=1){S.stars+=n;scoreEl.textContent=S.stars}
+const speakBtn=t=>`<button class="say" data-say="${t}" aria-label="ฟังโจทย์"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#3a2a05"/><path d="M16 8c1.5 1.2 1.5 6.8 0 8M18.5 5.5c3 2.6 3 10.4 0 13" stroke="#3a2a05" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>`;
+const prompt=t=>`<div class="prompt"><p>${t}</p>${speakBtn(t)}</div>`;
+const dots=(n,i)=>`<div class="dots">${Array.from({length:n},(_,j)=>`<i class="${j<i?'on':''}"></i>`).join('')}</div>`;
+function winScreen(title,got,max,again){sfx.win();say(title);
+  play.innerHTML=`<div class="win">${svg('adult','mango')}<h2>${title}</h2><p>ได้ ${got} จาก ${max} ดาวในด่านนี้</p><button class="next" id="again">${again}</button></div>`;
+  document.getElementById('again').onclick=()=>start(S.tab)}
+
+/* ---------- level 1: order the cycle ---------- */
+let oi=0,l1=0;
+function L1(){if(oi%KEYS.length===0)l1=0;const k=KEYS[oi%KEYS.length];const order=['seed','sprout','adult','fruit'];const deck=shuffle(order);let placed=0,miss=0,got=0;
+  const days=k=='tomato'?['15 วัน','20–40 วัน','10–15 วัน']:null;
+  const t=`เรียงวงจรชีวิตของ${P[k].n} แตะภาพตามลำดับ เริ่มจากเมล็ด`;
+  play.innerHTML=prompt(t)+`<div class="ring">${order.map((s,i)=>`<div class="slot" id="s${i}" style="--sc:${['#a0682f','#5cb85c','#2e7d4f','#e8702a'][i]}"><b>ขั้นที่ ${i+1}</b></div>`).join('')}${[1,2,3].map(i=>`<span class="arrow" style="left:${i*25}%">▶${days?' '+days[i-1]:''}</span>`).join('')}<div class="loop"><span>เมล็ดในผลนำไปปลูกได้อีก</span></div></div>
+  <div class="deckbox"><h3>การ์ดภาพ: แตะให้เรียงจากขั้นที่ 1</h3><div class="deck">${deck.map(s=>`<button class="pick" data-s="${s}" aria-label="${CAP[s]}">${svg(s,k)}</button>`).join('')}</div></div>
+  <div class="bar"><span>พืชที่ ${oi%KEYS.length+1} จาก ${KEYS.length}: ${P[k].n}</span>${dots(KEYS.length,oi%KEYS.length)}</div>`+(days?`<div class="fact">มะเขือเทศใช้เวลาจากเมล็ดเป็นต้นกล้าประมาณ 15 วัน, ต้นกล้าโตจนมีดอก 20–40 วัน และดอกกลายเป็นผล 10–15 วัน</div>`:'');
+  play.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const s=b.dataset.s;
+    if(s===order[placed]){const slot=document.getElementById('s'+placed);slot.innerHTML+=svg(s,k)+`<span class="cap">${CAP[s]}</span>`;slot.classList.add('full');b.classList.add('gone');
+      if(!miss){star();got++;l1++}miss=0;placed++;sfx.ok();toast(pickOne(PRAISE));say(CAP[s]);
+      if(placed===4)setTimeout(()=>{oi++;if(oi%KEYS.length===0){S.best[0]=Math.max(S.best[0],l1);winScreen('ปลูกครบทุกต้นแล้ว!',l1,KEYS.length*4,'เล่นด่านนี้อีกครั้ง')}else L1()},1500)}
+    else{miss++;sfx.no();toast(pickOne(TRY));b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}})}
+
+/* ---------- level 2: what is this picture? ---------- */
+function L2(){const qs=shuffle(KEYS.flatMap(k=>['seed','sprout','flower','fruit'].map(s=>[k,s]))).slice(0,8);let i=0,got=0;
+  function q(){const [k,s]=qs[i];let miss=0;const t=`ภาพนี้คือส่วนใดของ${P[k].n}`;
+    play.innerHTML=prompt(t)+`<div class="big"><div class="pic">${svg(s,k)}</div><div class="chips">${['ดอก','ผล','เมล็ด','ต้นกล้า'].map(w=>`<button class="chip" data-w="${w}">${w}</button>`).join('')}</div></div><div class="bar"><span>ข้อ ${i+1} จาก ${qs.length}</span>${dots(qs.length,i)}</div>`;
+    play.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.textContent===WORD[s]){c.classList.add('ok');if(!miss){star();got++}sfx.ok();toast(pickOne(PRAISE));say(WORD[s]+P[k].n);
+        play.querySelectorAll('.chip').forEach(x=>x.disabled=true);setTimeout(()=>{i++;if(i<qs.length)q();else{S.best[1]=Math.max(S.best[1],got);winScreen('ทายภาพเก่งมาก!',got,qs.length,'เล่นอีกรอบ')}},1300)}
+      else{miss++;sfx.no();toast(pickOne(TRY));c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}})}
+  q()}
+
+/* ---------- level 3: fill in the blanks ---------- */
+const B=a=>({a});
+const TEXTS=[
+ {h:'วัฏจักรชีวิตของมะม่วง',k:'mango',p:['มะม่วงมีวัฏจักรชีวิตเริ่มจากเมื่อนำ',B('เมล็ด'),'มะม่วงไปปลูก เมล็ดมะม่วงจะเจริญเติบโตไปเป็นมะม่วงต้นเล็ก เรียกว่า',B('ต้นกล้า'),'จากนั้นมะม่วงต้นเล็กจะค่อย ๆ เติบโตเป็นมะม่วงต้นใหญ่ที่เจริญเติบโตเต็มที่จนมี',B('ดอก'),'เมื่อได้รับการผสมพันธุ์จะกลายเป็น',B('ผล'),'ซึ่งภายในมี',B('เมล็ด'),'ที่สามารถงอกเป็นมะม่วงต้นใหม่ต่อไปได้']},
+ {h:'สรุปวัฏจักรชีวิตพืชดอก',k:'durian',p:['พืชดอกมีวัฏจักรชีวิตเริ่มจาก',B('เมล็ด'),'แล้วเจริญเป็น',B('ต้นกล้า'),'จนเจริญเติบโตเต็มที่และมีดอก เมื่อดอกได้รับการผสมพันธุ์จะกลายเป็น',B('ผล'),'ซึ่งภายในผลมี',B('เมล็ด'),'ที่สามารถงอกแล้วเกิดเป็น',B('ต้นกล้า'),'ได้อีกครั้ง หมุนเวียนแบบนี้ซ้ำ ๆ โดยวัฏจักรชีวิตของพืชดอกแต่ละชนิดจะมีระยะเวลาแตกต่างกันออกไป']}];
+function L3(){let ti=0,got=0,total=0;
+  function passage(){const T=TEXTS[ti];const blanks=T.p.filter(x=>x.a);let bi=0,miss=0;total+=blanks.length;
+    const draw=()=>{let n=0;
+      play.innerHTML=prompt(`${T.h}: เลือกคำมาเติมในช่องสีเหลือง`)+`<div class="text">${T.p.map(x=>x.a?`<span class="blank ${n<bi?'done':n===bi?'now':''}"${n<bi?` data-w="${x.a}"`:''}>${n++<bi?x.a:'?'}</span>`:` ${x} `).join('')}</div>
+      <div class="chips row">${['ดอก','ผล','เมล็ด','ต้นกล้า'].map(w=>`<button class="chip" data-w="${w}">${w}</button>`).join('')}</div><div class="bar"><span>เรื่องที่ ${ti+1} จาก ${TEXTS.length}</span>${dots(blanks.length,bi)}</div>`;
+      play.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.textContent===blanks[bi].a){if(!miss){star();got++}miss=0;bi++;sfx.ok();toast(pickOne(PRAISE));
+          if(bi<blanks.length)draw();else{draw();play.querySelectorAll('.chip').forEach(x=>x.disabled=true);say(T.p.map(x=>x.a||x).join(' '));setTimeout(()=>{ti++;if(ti<TEXTS.length)passage();else{S.best[2]=Math.max(S.best[2],got);winScreen('เติมคำครบแล้ว!',got,total,'เล่นอีกรอบ')}},2200)}}
+        else{miss++;sfx.no();toast(pickOne(TRY));c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}})};
+    draw()}
+  passage()}
+
+/* ---------- level 4: parts of a flower ---------- */
+const PARTS=[{n:'อับเรณู',x:112,y:26},{n:'ก้านชูอับเรณู',x:120,y:126},{n:'รังไข่',x:150,y:168},{n:'กลีบดอก',x:250,y:120},{n:'กลีบเลี้ยง',x:212,y:206}];
+const FLOWER_BASE=`
+  <path d="M150 250V200" stroke="#3d8b37" stroke-width="12"/>
+  <path d="M150 196C110 214 70 212 40 196C80 186 120 186 150 196Z" fill="#43a047"/><path d="M150 196C190 214 230 212 260 196C220 186 180 186 150 196Z" fill="#43a047"/><path d="M150 196C120 200 100 190 86 178C110 176 136 182 150 196Z" fill="#66bb6a"/><path d="M150 196C180 200 200 190 214 178C190 176 164 182 150 196Z" fill="#66bb6a"/>
+  <path d="M150 180C110 176 50 150 20 96C70 104 120 140 150 180Z" fill="#ff8a3d"/><path d="M150 180C190 176 250 150 280 96C230 104 180 140 150 180Z" fill="#ff8a3d"/><path d="M150 178C120 160 80 120 70 70C100 92 136 130 150 178Z" fill="#ffa95e"/><path d="M150 178C180 160 220 120 230 70C200 92 164 130 150 178Z" fill="#ffa95e"/>
+  ${[[96,70],[118,50],[182,50],[204,70]].map(([x,y])=>`<path d="M150 170Q${(x+150)/2} ${y+60} ${x} ${y}" stroke="#e8c33a" stroke-width="4" fill="none"/><ellipse cx="${x}" cy="${y}" rx="7" ry="11" fill="#f9a620" stroke="#b77a00" stroke-width="1.5" transform="rotate(${(x-150)/2} ${x} ${y})"/>`).join('')}
+  <ellipse cx="150" cy="166" rx="22" ry="18" fill="#9ccc65" stroke="#558b2f" stroke-width="2"/><circle cx="144" cy="164" r="4" fill="#fff59d"/><circle cx="156" cy="168" r="4" fill="#fff59d"/>
+  <path d="M150 148V44" stroke="#8bc34a" stroke-width="9"/><ellipse cx="150" cy="40" rx="12" ry="8" fill="#7cb342"/>
+`;
+function flowerSVG(found){return `<div class="fwrap"><img class="art" alt="ภาพตัดดอกไม้" src="${SPR.flowerDiagram}"><svg viewBox="0 0 300 250" shape-rendering="crispEdges">${PARTS.map((p,i)=>{const f=found.includes(i),up=p.y>200;
+  return `<g class="spot ${f?'found':''}" data-i="${i}" tabindex="0" role="button" aria-label="${f?p.n:'ช่องว่าง '+(i+1)}"><rect x="${p.x-15}" y="${p.y-15}" width="30" height="30"/><text x="${p.x}" y="${p.y+6}">${f?'✓':'?'}</text>${f?`<text class="tag" x="${Math.min(Math.max(p.x,48),252)}" y="${up?p.y-22:p.y+34}">${p.n}</text>`:''}</g>`}).join('')}</svg></div>`}
+function L4(){const found=[];const tray=shuffle([0,1,2,3,4]);let got=0,sel=-1;const miss={};
+  const draw=()=>{const t='ลากชื่อไปวางบนกล่อง ? ให้ถูกส่วนของดอกไม้';
+    play.innerHTML=prompt(t)+`<div class="flower">${flowerSVG(found)}<div class="tray"><h3>ป้ายชื่อ: ลากไปวาง หรือแตะป้ายแล้วแตะกล่อง</h3><div class="labs">${tray.filter(j=>!found.includes(j)).map(j=>`<button class="lab ${j===sel?'sel':''}" data-j="${j}">${PARTS[j].n}</button>`).join('')||'<p>วางครบแล้ว!</p>'}</div></div></div><div class="bar"><span>ส่วนประกอบของดอกไม้</span>${dots(5,found.length)}</div>`;
+    const spots=[...play.querySelectorAll('.spot')];
+    const near=(x,y)=>{let best=null,bd=1e9;for(const g of spots){if(g.classList.contains('found'))continue;const r=g.querySelector('rect').getBoundingClientRect();const d=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);if(d<bd){bd=d;best=g}}return bd<Math.max(46,spots[0].querySelector('rect').getBoundingClientRect().width*1.4)?best:null};
+    const drop=(j,g,lab)=>{const k=+g.dataset.i;
+      if(k===j){found.push(j);if(!miss[j]){star();got++}sel=-1;sfx.ok();toast(pickOne(PRAISE));say(PARTS[j].n);draw();
+        if(found.length===5)setTimeout(()=>{S.best[3]=Math.max(S.best[3],got);winScreen('รู้จักดอกไม้ครบแล้ว!',got,5,'เล่นอีกรอบ')},1300)}
+      else{miss[j]=1;sfx.no();toast('ยังไม่ใช่ตรงนี้ ลองใหม่นะ');if(lab){lab.classList.remove('shake');void lab.offsetWidth;lab.classList.add('shake')}}};
+    play.querySelectorAll('.lab').forEach(lab=>{const j=+lab.dataset.j;
+      lab.onpointerdown=e=>{if(e.button>0)return;e.preventDefault();const sx=e.clientX,sy=e.clientY;let ghost=null,hot=null;
+        const move=ev=>{if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<8)return;
+          if(!ghost){ghost=lab.cloneNode(true);ghost.classList.add('ghost');document.body.appendChild(ghost);lab.classList.add('lift')}
+          ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+          const g=near(ev.clientX,ev.clientY);if(g!==hot){hot?.classList.remove('hot');hot=g;hot?.classList.add('hot')}};
+        const up=ev=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+          if(!ghost){sel=sel===j?-1:j;play.querySelectorAll('.lab').forEach(x=>x.classList.toggle('sel',+x.dataset.j===sel));if(sel>=0)say(PARTS[j].n);return}
+          ghost.remove();lab.classList.remove('lift');hot?.classList.remove('hot');if(hot&&ev.type==='pointerup')drop(j,hot,lab)};
+        addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)};
+      lab.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();sel=j;play.querySelectorAll('.lab').forEach(x=>x.classList.toggle('sel',+x.dataset.j===sel))}}});
+    spots.forEach(g=>{const go=()=>{if(g.classList.contains('found'))return;if(sel<0){toast('ลากป้ายชื่อมาวางที่นี่');return}drop(sel,g,play.querySelector(`.lab[data-j="${sel}"]`))};
+      g.onclick=go;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}}})};
+  draw()}
+
+/* ---------- tabs ---------- */
+const LV=[{n:'เรียงวงจรชีวิต',s:'seed',k:'melon',f:L1},{n:'ภาพนี้คืออะไร',s:'flower',k:'tomato',f:L2},{n:'เติมคำ',s:'fruit',k:'mango',f:L3},{n:'ส่วนของดอกไม้',s:'adult',k:'chili',f:L4}];
+const tabs=document.getElementById('tabs');
+const TC=['#4a7c59','#d9730d','#b7472a','#c2417a'];
+function start(n){S.tab=n;document.body.dataset.lv=n;tabs.innerHTML=LV.map((l,i)=>`<button class="tab" style="--c:${TC[i]}" aria-pressed="${i===n}" data-i="${i}">${svg(l.s,l.k)}<span>ด่าน ${i+1}</span><small>${l.n}</small></button>`).join('');
+  tabs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>start(+b.dataset.i));LV[n].f()}
+play.addEventListener('click',e=>{const b=e.target.closest('.say');if(b)say(b.dataset.say)});
+scoreEl.textContent=S.stars;
+play.innerHTML='<p class="loading">กำลังปลูกพิกเซล...</p>';
+buildSprites().then(()=>start(S.tab||0));
+}
+</script>
+</body>
+</html>
